@@ -1,6 +1,6 @@
 # Roteiro de operação da Dcomp notes na AWS Academy
 
-Situação registrada em 30/11/2026: DokuWiki instalado na instância EC2 `i-0d5cfd79f690cde4c`, região `us-east-1`, tipo `t2.micro` (1 GiB). A aplicação usa o Compose em `/home/ubuntu/farmatox-wiki/compose.yaml` e o volume Docker `farmatox-wiki_wiki-data`. O Apache existente publica a wiki por HTTPS; o contêiner inicia automaticamente enquanto a instância estiver ligada.
+Situação registrada em 30/11/2026: DokuWiki instalado na instância EC2 `i-0d5cfd79f690cde4c`, região `us-east-1`, tipo `t2.micro` (1 GiB). A aplicação usa o Compose em `/home/ubuntu/farmatox-wiki/compose.yaml` e o volume Docker `farmatox-wiki_wiki-data`. O Apache existente publica a wiki por HTTPS; o Compose está configurado para reiniciar o contêiner automaticamente. Após religar a EC2, confirme o funcionamento com os testes abaixo: a retomada completa após encerrar uma sessão ainda não foi ensaiada.
 
 ## Acesso dos colegas
 
@@ -14,6 +14,17 @@ Endereço fixo verificado em 30/11/2026: **https://52.3.114.126.sslip.io/**. O I
 | 8080/TCP | DokuWiki por trás do Apache | Apenas `127.0.0.1` na própria EC2; não compartilhar como porta pública |
 
 A wiki foi configurada com leitura pública e cadastro aberto para facilitar a demonstração. Qualquer pessoa que alcance o endereço também pode se cadastrar; use dados fictícios, acompanhe as edições e desative o cadastro quando a demonstração terminar. O formulário de cadastro foi observado na página pública; o fluxo de cadastro e edição de um colega ainda precisa ser testado.
+
+## Guia rápido para a apresentação
+
+1. Abra o Learner Lab da AWS Academy, clique em **Start Lab** e aguarde a sessão ficar pronta. Confira o tempo restante; o botão **Start Lab** pode renovar a sessão antes de ela expirar.
+2. No console EC2, região `us-east-1`, confirme que a instância `i-0d5cfd79f690cde4c` está executando. Se não estiver, inicie-a e aguarde a inicialização.
+3. Abra **https://52.3.114.126.sslip.io/**, de preferência também em outro computador ou celular fora da rede da AWS. Se a wiki abrir normalmente por HTTPS, compartilhe esse link: os colegas não precisam instalar nada nem informar porta.
+4. Se não abrir, conecte-se à EC2 e use os comandos da próxima seção para conferir ou iniciar a aplicação. Verifique também as regras de rede e a sessão do laboratório.
+
+O IP elástico mantém o endereço enquanto estiver reservado e associado, inclusive após uma parada e nova inicialização da instância. Quando a EC2 está parada ou a sessão termina, a wiki fica **indisponível**, apesar de o endereço continuar reservado. Desligar o computador pessoal não desliga a EC2 nem remove a wiki. A conta do laboratório e o endereço `sslip.io` continuam sendo dependências externas; não são garantia de disponibilidade permanente.
+
+As páginas e imagens residem no volume persistente da EC2; parar ou reiniciar a instância normalmente não as apaga. Isso não substitui um backup: perda da conta, exclusão do volume ou falha podem atingir os dados. As alterações iniciais de conteúdo demonstrativo foram feitas diretamente nos arquivos do volume, e cópias anteriores foram guardadas em `/home/ubuntu/farmatox-wiki/backup-paginas-20261130-212714` e `/home/ubuntu/farmatox-wiki/backup-antes-fotos-20261130-212902`; essas cópias estão no mesmo servidor e não são um backup independente. A adição direta de arquivos não equivale a registrar essas alterações no histórico de edições da wiki.
 
 ## 1. Ligar o laboratório e conectar
 
