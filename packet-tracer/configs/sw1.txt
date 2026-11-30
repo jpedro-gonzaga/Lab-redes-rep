@@ -13,15 +13,15 @@ vlan 30
 vlan 40
  name CAMERAS
  exit
-interface GigabitEthernet0/1
- switchport mode trunk
- switchport trunk allowed vlan 10,20,30,40
- exit
-interface GigabitEthernet0/2
- switchport mode trunk
- switchport trunk allowed vlan 10,20,30,40
- exit
 interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ exit
+interface FastEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ exit
+interface FastEthernet0/3
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
