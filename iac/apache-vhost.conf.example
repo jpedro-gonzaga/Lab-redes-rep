@@ -1,0 +1,19 @@
+# Replace the hostname and certificate paths before enabling this site.
+<VirtualHost *:443>
+    ServerName wiki.example.org
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/wiki.example.org/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/wiki.example.org/privkey.pem
+
+    ProxyRequests Off
+    ProxyPreserveHost On
+    RequestHeader set X-Forwarded-Proto "https"
+    RequestHeader set X-Forwarded-Port "443"
+
+    <Location "/install.php">
+        Require all denied
+    </Location>
+
+    ProxyPass / http://127.0.0.1:8080/
+    ProxyPassReverse / http://127.0.0.1:8080/
+</VirtualHost>

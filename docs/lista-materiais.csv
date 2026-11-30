@@ -1,0 +1,14 @@
+Item;Descrição preliminar;Quantidade;Unidade;Preço unitário;Preço total;Fonte;Situação
+1;Switch gerenciável Gigabit 48 portas com uplinks separados;2;un;;;Ata PNCP 00509968000148-1-003376/2025-000001;Candidata - verificar modelo item preço PoE e adesão
+2;Patch panel Cat6 24 portas;3;un;;;;Preço e especificação pendentes
+3;Rack 24U com acessórios;1;un;;;;Dimensões carga e preço pendentes
+4;Organizador horizontal;3;un;;;;Quantidade e preço pendentes
+5;Ponto de acesso Wi-Fi;2;un;;;;Cobertura modelo potência e preço pendentes
+6;Câmera IP;2;un;;;;Necessidade autorização e preço pendentes
+7;Cabeamento Cat6;A medir;m;;;;Percurso e preço pendentes
+8;Tomadas e conectores Cat6;53;conjunto;;;;Revisar localização do servidor e preço
+9;Cordões de conexão Cat6;A dimensionar;un;;;;Quantidade e preço pendentes
+10;Fibra DIO e módulos ópticos;A dimensionar;conjunto;;;;Enlace e preço pendentes
+11;Nobreak e distribuição elétrica;1;conjunto;;;;Carga autonomia e preço pendentes
+12;Servidor;A definir;un;;;;Serviço requisitos e preço pendentes
+13;Estações completas;48;conjunto;;;;Capacidade e preço pendentes

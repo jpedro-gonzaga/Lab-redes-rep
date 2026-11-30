@@ -1,0 +1,43 @@
+enable
+configure terminal
+hostname R1
+ip dhcp excluded-address 10.44.10.1 10.44.10.9
+ip dhcp pool USUARIOS
+ network 10.44.10.0 255.255.255.192
+ default-router 10.44.10.1
+ exit
+ip access-list extended USUARIOS
+ permit udp any eq 68 any eq 67
+ permit icmp 10.44.10.0 0.0.0.63 host 10.44.10.1 echo
+ permit tcp 10.44.10.0 0.0.0.63 host 10.44.20.10 eq 443
+ deny ip 10.44.10.0 0.0.0.63 10.44.20.0 0.0.0.31
+ deny ip 10.44.10.0 0.0.0.63 10.44.30.0 0.0.0.15
+ deny ip 10.44.10.0 0.0.0.63 10.44.40.0 0.0.0.15
+ exit
+ip access-list extended CAMERAS
+ permit icmp 10.44.40.0 0.0.0.15 host 10.44.40.1 echo
+ deny ip 10.44.40.0 0.0.0.15 any
+ exit
+interface GigabitEthernet0/0
+ no shutdown
+ exit
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.44.10.1 255.255.255.192
+ ip access-group USUARIOS in
+ exit
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.44.20.1 255.255.255.224
+ exit
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.44.30.1 255.255.255.240
+ exit
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.44.40.1 255.255.255.240
+ ip access-group CAMERAS in
+ exit
+end
+write memory

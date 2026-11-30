@@ -1,0 +1,35 @@
+enable
+configure terminal
+hostname SW1
+vlan 10
+ name USUARIOS
+ exit
+vlan 20
+ name SERVIDORES
+ exit
+vlan 30
+ name GERENCIA
+ exit
+vlan 40
+ name CAMERAS
+ exit
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ exit
+interface GigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ exit
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ exit
+interface Vlan30
+ ip address 10.44.30.2 255.255.255.240
+ no shutdown
+ exit
+ip default-gateway 10.44.30.1
+end
+write memory
