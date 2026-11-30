@@ -20,8 +20,8 @@ A entrega cobre projeto lógico e físico, lista de materiais, simulação e imp
 | Projeto físico | [Planta conceitual e rack](docs/projeto-fisico.md) | Medições e vistoria pendentes |
 | Materiais e orçamento | [BOM preliminar](docs/lista-materiais.csv) | Preços e atas pendentes |
 | Simulação | [Arquivo Packet Tracer](packet-tracer/farmatoxlab.pkt) e [roteiro de validação](packet-tracer/README.md) | DHCP, HTTPS e segmentação verificados no simulador |
-| Instalação | [Manual Ubuntu e AWS](iac/README.md) | DokuWiki verificado em Docker local. Implantação na EC2 pendente |
-| Serviço e apresentação | [Ficha do catálogo e roteiro de demonstração](catalogo/README.md) | Acesso externo e gravação pendentes |
+| Instalação | [Manual Ubuntu e AWS](iac/README.md) | Instalado na EC2; [roteiro de operação](iac/operacao-demonstracao-aws.md) |
+| Serviço e apresentação | [Ficha do catálogo e roteiro de demonstração](catalogo/README.md) | HTTPS externo respondeu; teste no DCOMP e gravação pendentes |
 
 ## Dois ambientes de validação
 

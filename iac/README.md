@@ -1,5 +1,7 @@
 # Instalação do DokuWiki no Ubuntu
 
+Para a instância já instalada e as instruções de início da apresentação, consulte o [roteiro de operação na AWS Academy](operacao-demonstracao-aws.md). A política de wiki fechada descrita abaixo é uma opção mais restritiva; a demonstração atual foi configurada com leitura pública e cadastro aberto.
+
 O Compose usa a [imagem oficial](https://github.com/dokuwiki/docker) e o volume `wiki-data` guarda páginas, configurações e contas. O Apache da EC2 recebe as requisições públicas e encaminha para o contêiner pela interface local. A porta do contêiner permanece vinculada a `127.0.0.1`.
 
 ## 1. Inicialização
