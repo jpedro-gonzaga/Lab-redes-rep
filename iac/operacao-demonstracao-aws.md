@@ -4,7 +4,7 @@ Situação registrada em 30/11/2026: DokuWiki instalado na instância EC2 `i-0d5
 
 ## Acesso dos colegas
 
-Endereço verificado na data acima: **https://32.202.119.173.sslip.io/**. Ele pode mudar quando a instância for parada e iniciada. Compartilhe apenas o endereço atualizado. Computadores do DCOMP podem acessar pela internet na porta **TCP 443**, se a rede local permitir HTTPS de saída. A resposta foi testada externamente, mas ainda não foi testada em um computador do DCOMP.
+Endereço fixo verificado em 30/11/2026: **https://52.3.114.126.sslip.io/**. O IP elástico `52.3.114.126` está associado à instância e permanece reservado enquanto não for liberado. Compartilhe esse endereço. Computadores do DCOMP podem acessar pela internet na porta **TCP 443**, se a rede local permitir HTTPS de saída. A resposta foi testada externamente, mas ainda não foi testada em um computador do DCOMP.
 
 | Porta | Uso | Quem acessa |
 | --- | --- | --- |
@@ -52,13 +52,13 @@ df -h /
 
 ## 3. Conferir endereço e certificado
 
-Se o IPv4 público continuar `32.202.119.173`, abra a URL acima em outro dispositivo, conectado por outra rede, e confira o cadeado. A porta pública do instalador deve responder 403:
+Com o IP elástico associado, abra a URL acima em outro dispositivo, conectado por outra rede, e confira o cadeado. A porta pública do instalador deve responder 403:
 
 ```bash
-curl -I https://32.202.119.173.sslip.io/install.php
+curl -I https://52.3.114.126.sslip.io/install.php
 ```
 
-**Se o IP mudou**, a URL antiga e o certificado antigo não passam a valer para o novo IP. O nome usado nesta demonstração deriva do IP, e o Apache tem o nome e o caminho do certificado antigos em `/etc/apache2/sites-available/farmatox-wiki.conf`. Não peça aos colegas para ignorar aviso de certificado. Para restabelecer HTTPS, verifique se o novo IP é alcançável na porta 80 e se o nome `NOVO_IP.sslip.io` resolve para esse IP; então emita um certificado para o novo nome e atualize o `ServerName`, `SSLCertificateFile` e `SSLCertificateKeyFile` do virtual host. Exemplo, na EC2, substituindo o valor de `NOVO_IP`:
+**Se o IP elástico for liberado, trocado ou desassociado**, a URL anterior e seu certificado não passam a valer para outro IP. O nome usado nesta demonstração deriva do IP, e o Apache tem o nome e o caminho do certificado antigos em `/etc/apache2/sites-available/farmatox-wiki.conf`. Não peça aos colegas para ignorar aviso de certificado. Para restabelecer HTTPS, verifique se o novo IP é alcançável na porta 80 e se o nome `NOVO_IP.sslip.io` resolve para esse IP; então emita um certificado para o novo nome e atualize o `ServerName`, `SSLCertificateFile` e `SSLCertificateKeyFile` do virtual host. Exemplo, na EC2, substituindo o valor de `NOVO_IP`:
 
 ```bash
 NOVO_IP=SUBSTITUA_PELO_IPV4_ATUAL
@@ -70,7 +70,7 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
-No arquivo, atualize os três campos com o nome novo e os caminhos informados pelo Certbot; mantenha o bloqueio de `/install.php` e o proxy para `127.0.0.1:8080`. Execute o reload apenas se `configtest` retornar `Syntax OK`. Abra `https://NOVO_IP.sslip.io/` de outra rede e verifique o certificado e o bloqueio do instalador antes de compartilhar. A emissão depende de DNS, conectividade, regras de entrada e disponibilidade/limites da autoridade certificadora. Um nome estável exige planejamento próprio; este roteiro não configura IP elástico nem domínio pago.
+No arquivo, atualize os três campos com o nome novo e os caminhos informados pelo Certbot; mantenha o bloqueio de `/install.php` e o proxy para `127.0.0.1:8080`. Execute o reload apenas se `configtest` retornar `Syntax OK`. Abra `https://NOVO_IP.sslip.io/` de outra rede e verifique o certificado e o bloqueio do instalador antes de compartilhar. A emissão depende de DNS, conectividade, regras de entrada e disponibilidade/limites da autoridade certificadora. Um nome estável exige planejamento próprio; o IP elástico atual está configurado, e não há domínio pago.
 
 ## 4. Ensaio com a turma
 
@@ -80,3 +80,5 @@ No arquivo, atualize os três campos com o nome novo e os caminhos informados pe
 4. Depois da aula, no painel de administração, desative o cadastro aberto se ele não for mais necessário. Faça backup do volume antes de alterações maiores e teste a restauração em outro volume.
 
 A taxa exibida para a t2.micro no console era US$ 0,0116/h de computação; armazenamento, IPv4 e outros recursos podem gerar cobranças adicionais. O painel do laboratório mostrou US$ 1,60 de US$ 50 utilizados, com atualização atrasada. Monitore o saldo; o disco EBS continua gerando custo quando a instância está parada. Evite deixar recursos desnecessários ligados.
+
+O endereço elástico tem custo mesmo com a instância parada: a [tabela de preços da AWS](https://aws.amazon.com/vpc/pricing/) informa US$ 0,005 por hora para IPv4 público em uso ou ocioso (aproximadamente US$ 3,60 por 30 dias contínuos), sujeito às regras e créditos aplicáveis. Ao liberar o IP, perde-se o endereço fixo. O laboratório ainda precisa estar ativo e a instância ligada para a wiki responder.
