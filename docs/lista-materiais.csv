@@ -1,14 +1,18 @@
-Item;Descrição preliminar;Quantidade;Unidade;Preço unitário;Preço total;Fonte;Situação
-1;Switch gerenciável Gigabit 48 portas com uplinks separados;2;un;;;Ata PNCP 00509968000148-1-003376/2025-000001;Candidata - verificar modelo item preço PoE e adesão
-2;Patch panel Cat6 24 portas;3;un;;;;Preço e especificação pendentes
-3;Rack 24U com acessórios;1;un;;;;Dimensões carga e preço pendentes
-4;Organizador horizontal;3;un;;;;Quantidade e preço pendentes
-5;Ponto de acesso Wi-Fi;2;un;;;;Cobertura modelo potência e preço pendentes
-6;Câmera IP;2;un;;;;Necessidade autorização e preço pendentes
-7;Cabeamento Cat6;A medir;m;;;;Percurso e preço pendentes
-8;Tomadas e conectores Cat6;53;conjunto;;;;Revisar localização do servidor e preço
-9;Cordões de conexão Cat6;A dimensionar;un;;;;Quantidade e preço pendentes
-10;Fibra DIO e módulos ópticos;A dimensionar;conjunto;;;;Enlace e preço pendentes
-11;Nobreak e distribuição elétrica;1;conjunto;;;;Carga autonomia e preço pendentes
-12;Servidor;A definir;un;;;;Serviço requisitos e preço pendentes
-13;Estações completas;48;conjunto;;;;Capacidade e preço pendentes
+Item;Descrição preliminar;Quantidade;Unidade;Preço unitário R$;Preço total R$;Fonte;Situação
+1;Switch SG3452 não PoE 48 portas;1;un;2177,45;2177,45;https://icismep.mg.gov.br/wp-content/uploads/2025/09/ATA-DE-REGISTRO-DE-PRECOS-No-40.2026-B2W-INFORMATICA.pdf;Ata item 20 - vigência e adesão pendentes
+2;Switch SG3452P PoE 48 portas;1;un;5049,00;5049,00;https://www.casadoprovedor.com.br/redes-e-conectividade/page/2/;Varejo - listagem esgotado - validar
+3;Patch panel Cat6 24 portas;3;un;202,35;607,05;https://www.solucaocabos.com.br/patch-panel-24-portas-cat6-dc/p;PIX - validar estoque
+4;AP EAP610 teto;2;un;835,91;1671,82;https://www.upperseg.com.br/informatica/roteadores-wireless/access-point/access-point-wi-fi-6-dual-band-ax1800-teto-eap610-omada-tp-link/;PIX - cobertura e versão a validar
+5;Keystone Cat6;53;un;9,40;498,20;https://www.ibyte.com.br/keystone-jack-femea-rj45-cat6-adconnect-1-unidade/p;PIX - inclui pontos opcionais
+6;Patch cord Cat6 1m para rack e enlace;54;un;29,00;1566,00;https://www.atera.com.br/produto/35123901/Patch%2Bcord%2BU-UTP%2BFurukawa%2BCAT.6%2BGigalan-%2Bcinza-%2B1-0m;PIX - cordões dos postos adicionais
+7;Cabo Cat6 Furukawa 305m;A dimensionar;caixa;1247,90;;https://loja.rpminformatica.com/cabo-de-rede-cat6-305m-furukawa-sohoplus-azul;PIX - percursos não medidos
+8;Rack 24U com acessórios;1;un;;;;Dimensões carga e preço pendentes
+9;Organizador horizontal;3;un;;;;Quantidade e preço pendentes
+10;Câmera IP opcional;2;un;;;;Necessidade e preço pendentes
+11;Espelhos caixas e canaletas;A dimensionar;conjunto;;;;Vistoria e preço pendentes
+12;Cordões Cat6 dos equipamentos;A dimensionar;un;;;;Comprimento e preço pendentes
+13;Nobreak e distribuição elétrica;1;conjunto;;;;Carga autonomia e preço pendentes
+14;Servidor local opcional;A definir;un;;;;Serviço e preço pendentes
+15;Estações completas;48;conjunto;;;;Especificação e preço pendentes
+16;Instalação certificação e frete;A definir;serviço;;;;Orçamentos pendentes
+17;Roteador firewall ou gateway;1;un;;;;Modelo interfaces e preço pendentes

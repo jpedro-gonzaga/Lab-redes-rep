@@ -18,7 +18,7 @@ A entrega cobre projeto lógico e físico, lista de materiais, simulação e imp
 | Projeto lógico | [Topologia, VLANs e fluxos](docs/projeto-logico.md) | Proposta didática |
 | Segurança | [Zonas e controles de acesso](docs/seguranca.md) | Política proposta e casos de teste |
 | Projeto físico | [Planta conceitual e rack](docs/projeto-fisico.md) | Medições e vistoria pendentes |
-| Materiais e orçamento | [BOM preliminar](docs/lista-materiais.csv) | Preços e atas pendentes |
+| Materiais e orçamento | [BOM](docs/lista-materiais.csv) e [pesquisa de preços](docs/pesquisa-precos.md) | Subtotal parcial; medições e ata vigente pendentes |
 | Simulação | [Arquivo Packet Tracer](packet-tracer/farmatoxlab.pkt) e [roteiro de validação](packet-tracer/README.md) | DHCP, HTTPS e segmentação verificados no simulador |
 | Instalação | [Manual Ubuntu e AWS](iac/README.md) | Instalado na EC2; [roteiro de operação](iac/operacao-demonstracao-aws.md) |
 | Serviço e apresentação | [Ficha do catálogo e roteiro de demonstração](catalogo/README.md) | HTTPS externo respondeu; teste no DCOMP e gravação pendentes |
@@ -48,3 +48,5 @@ O [Compose](iac/compose.yaml) instala a imagem oficial do DokuWiki com versão f
 O [Compose da atividade com Zipline](docker-compose.yml) e o [histórico original](historico-atividade2.txt) continuam disponíveis na raiz.
 
 Estrutura de referência consultada: [projeto de Diogo Jandiroba](https://github.com/diogojandiroba1/CKAN_Web_Lab_Redes).
+
+Para acompanhamento, consulte a [conferência de pendências](docs/pendencias-entrega.md), o [manual executivo](catalogo/manual-executivo.md) e o [roteiro de vídeo](catalogo/roteiro-video.md).
